@@ -126,7 +126,9 @@ def build(version: str, files: list[str], out_dir: Path) -> tuple[Path, str]:
             info.external_attr = (0o644 & 0xFFFF) << 16
             archive.writestr(info, data)
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
-    (out_dir / f"{out.name}.sha256").write_text(f"{digest}  {out.name}\n", encoding="utf-8")
+    (out_dir / f"{out.name}.sha256").write_bytes(
+        f"{digest}  {out.name}\n".encode("utf-8")
+    )
     return out, digest
 
 
