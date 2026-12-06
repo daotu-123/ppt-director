@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local configuration and secrets
+.env
+.env.*
+local_paths.json
+*.local.json
+
+# Deck outputs and intermediates
+out/
+exports/
+render/
+*.pptx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

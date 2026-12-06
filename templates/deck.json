@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "title": "示例主题：把复杂流程收进一个入口",
+    "audience": "技术评审 / 产品负责人",
+    "occasion": "项目介绍",
+    "language": "zh-CN",
+    "deliverable": "editable-pptx",
+    "page_count": 10
+  },
+  "visual": {
+    "system_id": "E01",
+    "theme": "inkblue",
+    "motion_rhythm": "waves",
+    "transition": "morph"
+  },
+  "pages": [
+    {
+      "id": "P01",
+      "role": "cover",
+      "claim": "示例主题：把复杂流程收进一个入口",
+      "evidence": [],
+      "anchor": "product-workspace-photo",
+      "layout": "cover",
+      "motion": "waves:cover",
+      "notes": "一句话价值 + 真实场景图，不堆技术栈。"
+    },
+    {
+      "id": "P02",
+      "role": "toc",
+      "claim": "四个章节：问题、方案、证据、边界",
+      "evidence": [],
+      "anchor": "minimal-toc",
+      "layout": "toc",
+      "motion": "waves:toc",
+      "notes": "目录只给四项，不要十项。"
+    },
+    {
+      "id": "P03",
+      "role": "context",
+      "claim": "旧流程散在三个工具里，交接靠人记",
+      "evidence": [
+        "F10"
+      ],
+      "anchor": "old-state-collage",
+      "layout": "context",
+      "motion": "waves:2",
+      "notes": "讲旧状态的三个断点。"
+    },
+    {
+      "id": "P04",
+      "role": "thesis",
+      "claim": "一个入口，把关键步骤串成一条线",
+      "evidence": [],
+      "anchor": "hero-statement",
+      "layout": "statement",
+      "motion": "waves:1",
+      "notes": "这一页只讲一句话。"
+    },
+    {
+      "id": "P05",
+      "role": "architecture",
+      "claim": "三层结构：入口、编排、执行",
+      "evidence": [
+        "F01"
+      ],
+      "anchor": "layered-architecture",
+      "layout": "architecture",
+      "motion": "waves:2",
+      "notes": "只讲三层，不展开每个模块。"
+    },
+    {
+      "id": "P06",
+      "role": "modules",
+      "claim": "三个模块，各自只做一件事",
+      "evidence": [
+        "F02"
+      ],
+      "anchor": "three-modules",
+      "layout": "modules",
+      "motion": "waves:2",
+      "notes": "三模块并列；不要六个。"
+    },
+    {
+      "id": "P07",
+      "role": "flow",
+      "claim": "从发起到编排，再到结果回写",
+      "evidence": [
+        "F01"
+      ],
+      "anchor": "main-path-flow",
+      "layout": "flow",
+      "motion": "waves:2",
+      "notes": "只画主路径，分支放附录。"
+    },
+    {
+      "id": "P08",
+      "role": "evidence",
+      "claim": "真实界面截图支撑主路径",
+      "evidence": [
+        "F03"
+      ],
+      "anchor": "real-ui-screenshot",
+      "layout": "split",
+      "motion": "waves:2",
+      "notes": "用真实界面，不要色块假 UI。"
+    },
+    {
+      "id": "P09",
+      "role": "risk",
+      "claim": "还不是多团队产品，边界要讲清",
+      "evidence": [
+        "F10"
+      ],
+      "anchor": "honest-boundary",
+      "layout": "risk",
+      "motion": "waves:2",
+      "notes": "诚实讲限制，不藏。"
+    },
+    {
+      "id": "P10",
+      "role": "closing",
+      "claim": "从一个真实场景开始",
+      "evidence": [],
+      "anchor": "closing-statement",
+      "layout": "closing",
+      "motion": "waves:1",
+      "notes": "一句话 + 行动，不写感谢聆听。"
+    }
+  ]
+}
