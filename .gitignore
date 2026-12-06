@@ -15,6 +15,7 @@ local_paths.json
 out/
 exports/
 render/
+dist/
 *.pptx
 *.pdf
 *.png

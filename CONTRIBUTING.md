@@ -19,19 +19,18 @@ Thanks for considering a contribution. This repository is a **director-only** sk
 
 ## Before opening a PR
 
-1. Run the lint on the bundled template:
+1. Run the release checks plus the bundled template lint:
 
 ```bash
-python scripts/deck_lint.py templates/deck.json \
-  --facts templates/fact-ledger.md \
-  --storyboard templates/storyboard.md
+python scripts/check_release.py
 ```
 
-It should print `result: PASS` with 0 errors and 0 warnings.
+It should print `PASS`; the template lint inside it should report 0 errors and 0 warnings.
 
 2. If you changed a command in a reference, say which engine version you tested it against. If you did not run it, mark it **未验证**.
 3. If you add an example, use synthetic content only. Do not include a real client's logo, product screenshot, internal metric, or personal path.
 4. Keep the Chinese documentation style: short rules, explicit failure modes, no marketing language.
+5. Read [SAFETY.md](SAFETY.md) before adding or changing a script that opens PowerPoint or touches a deck.
 
 ## Reporting a problem
 

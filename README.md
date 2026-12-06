@@ -3,7 +3,9 @@
 **A director-only skill for [Hermes Agent](https://github.com/NousResearch/hermes-agent).**
 It decides what a deck says, which visual system it uses, which engine produces it, and whether it is ready to ship. It does **not** render slides itself.
 
-> 中文为主，文末有 English summary。
+[English](README.en.md) | 中文
+
+> **0.2.3 public preview.** 这是 developer preview：工作流、文件结构和门定义在 1.0 前仍可能变。需要稳定安装时固定 tag 或 commit。运行本地脚本前先读 [SAFETY.md](SAFETY.md)。
 
 ---
 
@@ -27,7 +29,14 @@ It decides what a deck says, which visual system it uses, which engine produces 
 
 ## 状态
 
-**0.2.2 public preview**。已用一个 13 页产品 deck 做过完整试点：314 条入场动画、`fade/push/reveal` 三语法切换、`deck_lint.py` PASS（0 errors / 0 warnings）。真实样张不随仓库分发，原因见「已知限制」。
+**0.2.3 public preview**。已用一个 13 页产品 deck 做过完整试点：314 条入场动画、`fade/push/reveal` 三语法切换、`deck_lint.py` PASS（0 errors / 0 warnings）。真实样张不随仓库分发，原因见「已知限制」。
+
+兼容性说明：
+
+- 这是 **developer preview**，1.0.0 前可能有破坏兼容性的改动。
+- 工作流和 references 与平台无关；COM 辅助脚本只在 Windows + PowerPoint 下验证。
+- 第三方引擎的命令与参数会独立变化；本仓库不锁定引擎版本。
+- 中英文 README 成对维护；本 preview 若两者不一致，以中文为准。
 
 ## 安装
 
@@ -143,9 +152,20 @@ Windows 上用 `python`；macOS / Linux 上用 `python3`。
 ppt-director/
   SKILL.md                 # 入口：边界、四个 Gate、路由、铁律
   README.md
+  README.en.md
   LICENSE
   CHANGELOG.md
   CONTRIBUTING.md
+  SAFETY.md
+  SECURITY.md
+  THIRD_PARTY_NOTICES.md
+  AGENTS.md
+  RELEASING.md
+  .editorconfig
+  .github/
+    ISSUE_TEMPLATE/
+    pull_request_template.md
+    workflows/ci.yml
   references/
     01-brief-and-facts.md
     02-visual-systems.md
@@ -165,6 +185,8 @@ ppt-director/
     qa-report.md
   scripts/
     deck_lint.py
+    check_release.py
+    build_release.py
     export_slides.ps1
     check_overflow.ps1
     read_transitions.ps1
@@ -189,16 +211,24 @@ ppt-director/
 - **平台验证有限。** Windows 10/11 + PowerPoint COM 路径实测；macOS / Linux 未验证，HTML 路线相对更可移植。
 - **引擎版本会变。** 命令与参数以你安装的引擎为准；本仓库不锁定第三方引擎版本。
 
+## 安全
+
+辅助脚本会启动 PowerPoint、打开 deck，并可能改变正在运行的 `POWERPNT.EXE` 状态。它们对 deck 是只读的，但恶意或损坏的文件仍可能在你当前的 PowerPoint 设置下触发宏或外部链接。处理不可信文件前先读 [SAFETY.md](SAFETY.md)；漏洞报告流程见 [SECURITY.md](SECURITY.md)。
+
+## 贡献
+
+见 [CONTRIBUTING.md](CONTRIBUTING.md)。提交 PR 前先跑：
+
+```bash
+python scripts/check_release.py
+```
+
 ## 许可证
 
 MIT。见 [LICENSE](LICENSE)。
 
 ---
 
-## English summary
+## English
 
-PPT Director is a routing and quality-gate skill for Hermes Agent. It does not generate slides; it decides the narrative, visual system, production engine, and acceptance gates. It is director-only: production is delegated to engines such as `ppt-master`, `html-ppt`, `guizang-ppt-skill`, `dashi-ppt`, `huashu-design`, `codex-ppt`, and `ppt-effect-studio`.
-
-Status: 0.2.2 public preview. One real 13-page product deck has been taken through the full workflow (314 entrance animations, `fade` / `push` / `reveal` transitions, `deck_lint.py` PASS with 0 errors and 0 warnings). The pilot deck and effect previews are not bundled; the repository contains the workflow, references, templates, and a standard-library lint script.
-
-See the Chinese sections above for installation, path variables, quick start, gates, and limitations.
+A full English README is at [README.en.md](README.en.md). It mirrors installation, path variables, the ten gates, repository layout, limitations, and safety.

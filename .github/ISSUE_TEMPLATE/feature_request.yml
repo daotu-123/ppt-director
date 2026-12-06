@@ -1,0 +1,47 @@
+name: Feature request
+description: Propose a routing signal, a gate, a template, or a documentation improvement.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repository is director-only. Proposals that add a full slide renderer or copy an engine's workflow will be redirected to the engine.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user situation is not covered, or what decision is currently unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should the skill do differently? Keep it to routing, gates, templates, or references.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Routing
+        - Gate / quality check
+        - Template
+        - Reference documentation
+        - Release / tooling
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Could this be solved by an existing engine or a link instead of new code?
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This does not require bundling a third-party engine or a real client deck.
+        - label: I checked that an existing reference does not already cover this.

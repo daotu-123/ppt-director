@@ -1,7 +1,7 @@
 ---
 name: ppt-director
 description: Use when 整套PPT/汇报/答辩要选型、路由与验收。定内容、选视觉、分派引擎、验收交付。
-version: "0.2.2"
+version: "0.2.3"
 author: "XingHuiSama"
 license: "MIT"
 metadata:
@@ -12,7 +12,7 @@ metadata:
     related_skills: ["ppt-effect-studio", "ppt-master", "html-ppt", "guizang-ppt-skill", "dashi-ppt", "huashu-design", "codex-ppt", "nature-paper2ppt", "nature-image2ppt", "powerpoint", "baoyu-infographic", "diagram-design", "hallmark", "better-typography", "better-motion"]
 ---
 
-# PPT Director（PPT 总导演 v0.2.2）
+# PPT Director（PPT 总导演 v0.2.3）
 
 从一句需求到可交付 deck 的总控层。只做四件事：
 
@@ -217,9 +217,20 @@ V11 用这三条语法；**不用 Morph**，因为页面没有跨页 `!!` 同名
 ppt-director/
   SKILL.md
   README.md
+  README.en.md
   LICENSE
   CHANGELOG.md
   CONTRIBUTING.md
+  SAFETY.md
+  SECURITY.md
+  THIRD_PARTY_NOTICES.md
+  AGENTS.md
+  RELEASING.md
+  .editorconfig
+  .github/
+    ISSUE_TEMPLATE/
+    pull_request_template.md
+    workflows/ci.yml
   references/
     01-brief-and-facts.md
     02-visual-systems.md
@@ -239,6 +250,8 @@ ppt-director/
     qa-report.md
   scripts/
     deck_lint.py
+    check_release.py
+    build_release.py
     export_slides.ps1
     check_overflow.ps1
     read_transitions.ps1
@@ -308,4 +321,5 @@ ppt-director/
 - 0.2.0：吸收 16 个 PPT 相关 skill 的差异；新增 V11 纸感编辑视觉系统与 `references/08-paper-editorial.md`；补「借鉴规则」；`deck_lint.py` 接受 `V01–V99`；用一个 13 页产品 deck 完成首个真实试点（PASS / 0 errors / 0 warnings）。
 - 0.2.1：补 COM 导出/回读的 ASCII 路径规则与大字号 `BoundHeight` 误报判断；补封面 550ms 回读说明。
 - 0.2.2：吸收十套效果的切换签名；新增 `references/10-transition-grammar.md` 与 `references/09-production-runbook.md`；V11 落成 `fade/push/reveal` 三语法，一个 13 页产品 deck 已实测（314 动画不变；切换 fade 5 / push 3 / reveal 5）。
+- 0.2.3：发布工程；新增双语 README、`SAFETY.md`、`THIRD_PARTY_NOTICES.md`、`AGENTS.md`、`RELEASING.md`、GitHub issue/PR 模板与 CI；新增 `scripts/check_release.py` 与 `scripts/build_release.py`。无工作流行为变化。
 - 1.0.0（计划）：三个不同场景试点通过后发布。
